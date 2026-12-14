@@ -193,7 +193,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.25}
     const D = Array.from({ length: cols }, () => []);
     all.forEach((o, j) => D[j % cols].push(o));
     const C = D.map((c, j) => { const m = c.length, st = [7, 5, 11, 3, 13, 9].find(x => m % x) || 1; return c.map((_, k) => c[(k * st + j * 2) % m]); });
-    const tn = it => `t/${it.v ? it.p : it.s}.jpg`;
+    const tn = it => `thumbs/${it.v ? it.p : it.s}.jpg`;
     const cell = (o, clone) => `<button type="button" data-i="${o.i}" data-k="${o.k}"${clone ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${esc(P[o.i].n)}"`}>${o.it.v
       ? `<video src="${o.it.l || o.it.s}" poster="${poster(o.it)}" style="aspect-ratio:${o.it.w}/${o.it.h}" muted playsinline loop preload="metadata"></video>`
       : `<img src="${tn(o.it)}" alt="" width="${o.it.w}" height="${o.it.h}" decoding="async">`}<small class="up" aria-hidden="true">${esc(P[o.i].n)}</small></button>`;
